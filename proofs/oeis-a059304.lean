@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A059304: `binomial(j + k, n)` is the coefficient of `X^n` in `(1 + X)^(j + k)`, and
 `Σ_j binomial(n, j) (1 + X)^j = (X + 2)^n`, so the double sum is the coefficient of `X^n` in
 `(X + 2)^(2n)`, namely `2^n binomial(2n, n) = a(n)`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P059304
 open Polynomial Nat
