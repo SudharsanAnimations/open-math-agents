@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A381005: with `W = 2^(2(n-1))` one has `a = 8W(2W+1)`, `b = (6W+1)(2W-1)`, `c = 20W^2 + 4W + 1`; the
 Pythagorean identity is a polynomial identity, and each factor of `a` is coprime to each factor of
 `b` by an explicit Bezout relation.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a381005.main := by
   intro n hn
