@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A004125, following Sela Fried's argument: for `1 ≤ k ≤ m`,
 `(m + 1) mod k = (m mod k) + 1 - [k ∣ m + 1] k`, so `a(m + 1) = a(m) + m - ∑ proper divisors of
 `m + 1`, and `m + 1` is perfect iff that sum is `m + 1`, i.e. iff `a(m + 1) = a(m) - 1`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P004125
 open OMA.S_oeis_a004125
