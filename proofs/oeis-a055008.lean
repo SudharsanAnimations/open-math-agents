@@ -5,7 +5,7 @@ import Mathlib
 then `n = 2^e m²` (for an odd prime `p`, `σ(p^a) ≡ a + 1 (mod 2)`). For `k ≥ 3`, `φ(k)` is even, so
 `gcd(φ(k), σ(k)) = 1` forces `σ(k)` odd; then `k` is a square or twice a square according to the
 parity of `e`. The cases `k = 1, 2` are checked directly.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P055008
 open ArithmeticFunction
