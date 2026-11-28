@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A083451: the leading block gives `cat n n ≥ n · 10^{d (n - 1)}`, while
 `n < 10^d` gives `n^n = n · n^{n-1} < n · 10^{d (n - 1)}` for `n > 1`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P083451
 open OMA.S_oeis_a083451
