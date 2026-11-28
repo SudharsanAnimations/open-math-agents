@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A090525: with `p` the least prime factor of `n`, `k = n^n / p` gives
 `n^n / k = p`, which is prime, so the least admissible `k` exists and is nonzero.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a090525.main := by
   intro n hn
