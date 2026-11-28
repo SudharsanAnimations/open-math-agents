@@ -6,7 +6,7 @@ rotation by `k` combined with the complement fixes `σ` only if `2k = 0`, `k ≠
 and `k = n/2`), and then the fixed permutations are those conjugating the fixed-point-free involution
 `i ↦ i + n/2` to `Fin.rev`, a coset of its centralizer, of size `2^(n/2) (n/2)! = n‼`. Hence
 `a(n) · 2n = n! + [n even] n‼`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P275527
 open Equiv
