@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A090523: for `n = 3` take `p = 3`; for `n ≥ 4` write `n! = 4m` and take a Bertrand prime `m < p ≤ 2m`,
 so `⌊4m/p⌋ ∈ {2, 3}`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a090523.main := by
   intro n hn
