@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A239050: if `3 ∤ n`, multiplicativity and `σ(3) = 4` give `σ(3n) = 4 σ(n)`. If `3 ∣ n`, write `n = 3^e m`
 with `e ≥ 1`, `3 ∤ m`; then `σ(3^(e+1)) = 3 σ(3^e) + 1`, so `σ(3n) = 4 σ(n)` would force
 `σ(3^e) = 1`, while `σ(3^e) ≥ 4`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P239050
 open ArithmeticFunction
