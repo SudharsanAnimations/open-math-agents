@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof of MathOverflow 405162, following the accepted answer: over `ℝ` take `(0, -∛4)`;
 over `ℚ_p`, Hensel's lemma gives `t ∈ ℤ_p`, `t ≠ 0`, with `t + p t² + p⁴ + 4 t⁴ = 0`, and then
 `(p / t, 1 / t)` is a solution.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P405162
 open Polynomial
