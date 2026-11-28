@@ -4,7 +4,7 @@ import Mathlib
 # OEIS A211439: the order-7 recurrence for triples with w + 3x + 3y = 0
 
 Source: https://oeis.org/A211439
-Credit: @SudharsanAnimations
+Credit: Sudharsan Rajendiran
 
 A211439(n) is the number of ordered triples `(w, x, y)` with all terms in `{-n, ..., 0, ..., n}` and
 `w + 3x + 3y = 0`. Colin Barker conjectured (May 2017) the g.f.
