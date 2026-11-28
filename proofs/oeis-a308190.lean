@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A308190: for composite `n = p q` (`p = minFac n ≤ q`) with `n > 5`,
 `5 ≤ p + q < p q`; a prime `n > 5` goes to the even number `n + 1`, then to `(n + 1)/2 + 2`,
 which lies in `[5, n)`. Strong induction finishes.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P308190
 open OMA.S_oeis_a308190
