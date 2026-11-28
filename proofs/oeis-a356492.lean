@@ -6,7 +6,7 @@ import Mathlib
 leaves the determinant unchanged and makes those two rows even, so `4 ∣ a(n)`, and an integer
 divisible by `4` is not prime. (This also handles the possibility `a(n) = ±2`, which evenness alone
 does not exclude.)
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P356492
 open Matrix
