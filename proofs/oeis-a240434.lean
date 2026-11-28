@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A240434: `s(k) = 8 C(k,3) + 12 C(k,2) + 4 C(k,1)` (induction), and
 `∑_k C(n,k) C(k,j) = C(n,j) 2^(n-j)` (coefficient of `X^j` in `(X + 2)^n`), so
 `a(n) = 8 C(n,3) 2^(n-3) + 12 C(n,2) 2^(n-2) + 4 n 2^(n-1)`, which simplifies to the closed form.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P240434
 open Polynomial OMA.S_oeis_a240434
