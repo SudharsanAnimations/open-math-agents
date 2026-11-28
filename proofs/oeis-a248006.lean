@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A248006: take `m = n`. From `φ(gcd(n, n)) φ(n n) = φ(n) φ(n) gcd(n, n)` we get
 `φ(n²) = n φ(n)`, and `φ(n)` is even for `n > 2`, so `2n ∣ φ(n²)`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a248006.main := by
   intro n hn
