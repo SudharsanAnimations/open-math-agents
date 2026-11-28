@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A076771: take a prime `p > N + 2`; if `2p = a + b` with `g = gcd a b ≠ 1`, then `g` is odd and divides
 `2p`, so `g = p`, forcing `a = b = p`, which is prime.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a076771.main := by
   rintro ⟨N, hN⟩
