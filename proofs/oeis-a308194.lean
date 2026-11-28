@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A308194: every value `b + d` with `b · d ≥ 5` is at least 5; a composite `n = p q` (`p = minFac n`) has
 `f n ≤ p + q < p q`; a prime `p > 5` maps to `p + 1`, then to at most `2 + (p + 1)/2 < p`.
 Strong induction finishes.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P308194
 open OMA.S_oeis_a308194
