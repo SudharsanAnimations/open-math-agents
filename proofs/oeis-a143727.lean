@@ -3,7 +3,7 @@ import Mathlib
 
 /-! Proof for OEIS A143727: `n - 8` prime forces `n ≥ 10`; if `3 ∤ n` then `3` divides `n + 2` or `n - 2`, and if `5 ∤ n` then
 `5` divides one of `n ± 2`, `n ± 4`; each of these is a prime larger than that divisor, a contradiction.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P143727
 
