@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A211439: a triple is determined by `(x, y)` with `|3(x + y)| ≤ n`; grouping by `s = x + y` with `|s| ≤ q = ⌊n/3⌋`
 gives `2n + 1 - |s|` pairs each, so `a(n) = (2q + 1)(2n + 1) - q(q + 1)`, and the recurrence follows
 by cases on `n mod 3`.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P211439
 open OMA.S_oeis_a211439
