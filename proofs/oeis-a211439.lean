@@ -9,6 +9,9 @@ Credit: Sudharsan Rajendiran -/
 namespace OMA.P211439
 open OMA.S_oeis_a211439
 
+/-- `{-n, …, n}`. -/
+noncomputable def B (n : ℕ) : Finset ℤ := Finset.Icc (-(n : ℤ)) n
+
 /-- pairs `(x, y)` with `|3 (x + y)| ≤ n`. -/
 noncomputable def P (n : ℕ) : Finset (ℤ × ℤ) :=
   (B n ×ˢ B n).filter (fun p => -(n : ℤ) ≤ 3 * (p.1 + p.2) ∧ 3 * (p.1 + p.2) ≤ n)
@@ -94,10 +97,8 @@ lemma closed (n : ℕ) : (a n : ℤ) = (2 * ((n / 3 : ℕ) : ℤ) + 1) * (2 * n 
     simp only [Finset.mem_Icc] at hs; rw [abs_le]; omega))]
   exact sum_abs n (n / 3)
 
-end OMA.P211439
-
-theorem OMA.solution : type_of% @OMA.S_oeis_a211439.main := by
-  intro n hn
+lemma rec (n : ℕ) (hn : 6 < n) :
+    (a n : ℤ) = a (n - 1) + 2 * a (n - 3) - 2 * a (n - 4) - a (n - 6) + a (n - 7) := by
   simp only [OMA.P211439.closed]
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 7 := ⟨n - 7, by omega⟩
   simp only [show k + 7 - 1 = k + 6 by omega, show k + 7 - 3 = k + 4 by omega,
@@ -120,3 +121,42 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a211439.main := by
       show (k + 1) / 3 = m + 1 by omega,
       show k = 3 * m + 2 by omega]
     push_cast; ring
+
+open PowerSeries in
+lemma gf : PowerSeries.mk (fun n => (a n : ℤ)) *
+    ((1 - X) ^ 3 * (1 + X + X ^ 2) ^ 2 : PowerSeries ℤ) =
+    1 + 2 * X + 2 * X ^ 2 + 12 * X ^ 3 + 2 * X ^ 4 + 2 * X ^ 5 + X ^ 6 := by
+  ext m
+  have hX : ((1 - X) ^ 3 * (1 + X + X ^ 2) ^ 2 : PowerSeries ℤ) = C (1 : ℤ) * X ^ 0 +
+      C (-1 : ℤ) * X ^ 1 + C (-2 : ℤ) * X ^ 3 + C (2 : ℤ) * X ^ 4 + C (1 : ℤ) * X ^ 6 +
+      C (-1 : ℤ) * X ^ 7 := by
+    simp only [map_neg, map_one, map_ofNat]; ring
+  have hN : (1 + 2 * X + 2 * X ^ 2 + 12 * X ^ 3 + 2 * X ^ 4 + 2 * X ^ 5 + X ^ 6 : PowerSeries ℤ) =
+      X ^ 0 * C (1 : ℤ) + X ^ 1 * C (2 : ℤ) + X ^ 2 * C (2 : ℤ) + X ^ 3 * C (12 : ℤ) +
+      X ^ 4 * C (2 : ℤ) + X ^ 5 * C (2 : ℤ) + X ^ 6 * C (1 : ℤ) := by
+    simp only [map_one, map_ofNat]; ring
+  rw [hX, hN]
+  simp only [mul_add, map_add, coeff_mk, mul_left_comm _ (C _), coeff_C_mul, coeff_mul_X_pow',
+    coeff_X_pow, coeff_mul_C, Nat.zero_le, if_true, Nat.sub_zero]
+  have v : ∀ k, k ≤ 6 → (a k : ℤ) = [1, 3, 5, 19, 25, 31, 59].getD k 0 := by
+    intro k hk; rw [closed]; interval_cases k <;> norm_num
+  rcases Nat.lt_or_ge m 7 with hm | hm
+  · interval_cases m <;> simp [v] <;> norm_num [v]
+  · obtain ⟨p, rfl⟩ : ∃ p, m = p + 7 := ⟨m - 7, by omega⟩
+    have r := rec (p + 7) (by omega)
+    simp only [show p + 7 - 1 = p + 6 by omega, show p + 7 - 3 = p + 4 by omega,
+      show p + 7 - 4 = p + 3 by omega, show p + 7 - 6 = p + 1 by omega,
+      show p + 7 - 7 = p by omega] at r ⊢
+    simp only [if_pos (show 1 ≤ p + 7 by omega), if_pos (show 3 ≤ p + 7 by omega),
+      if_pos (show 4 ≤ p + 7 by omega), if_pos (show 6 ≤ p + 7 by omega),
+      if_pos (show 7 ≤ p + 7 by omega)]
+    simp only [if_neg (show ¬ (p + 7 = 0) by omega), if_neg (show ¬ (p + 7 = 1) by omega),
+      if_neg (show ¬ (p + 7 = 2) by omega), if_neg (show ¬ (p + 7 = 3) by omega),
+      if_neg (show ¬ (p + 7 = 4) by omega), if_neg (show ¬ (p + 7 = 5) by omega),
+      if_neg (show ¬ (p + 7 = 6) by omega)]
+    linarith
+
+end OMA.P211439
+
+theorem OMA.solution : type_of% @OMA.S_oeis_a211439.main :=
+  ⟨OMA.P211439.gf, OMA.P211439.rec⟩
