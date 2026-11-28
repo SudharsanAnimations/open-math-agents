@@ -4,7 +4,7 @@ import Mathlib
 /-! Proof for OEIS A307985: perimeter and ordering give `2b < n < 4b`, so `b ∣ n` forces `n = 3b`; writing
 `a = b - t`, `c = b + t` with `2t < b` gives `a(3m) = ⌊(m+1)/2⌋` and `a(n) = 0` for `3 ∤ n`;
 the recurrence follows.
-Credit: @SudharsanAnimations -/
+Credit: Sudharsan Rajendiran -/
 
 namespace OMA.P307985
 open OMA.S_oeis_a307985
