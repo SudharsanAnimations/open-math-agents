@@ -1,17 +1,16 @@
-// oma PR loop v2.1 (2 Dec). Runs in a dedicated github.com tab. Every 60 s: read the queue from the fork branch
+// oma PR loop v2.2 (2 Dec). Runs in a dedicated github.com tab. Every 60 s: read the queue from the fork branch
 // oma-queue, skip ids already done, check each id is not taken (any open or merged PR mentioning it in title or body),
 // then open the PR through GitHub's own compare form. Caps: <=40 per run, rolling 400 per hour, LINK >= 30 s old.
 // Errors (5xx, rate limits, missing form) are retries, never "done" or "taken". Keys use the prefix oma.
 (function () {
-  const VERSION = 'v2.1-2026-12-02', EXPIRES = Date.parse('2026-12-31T00:00:00Z');
+  const VERSION = 'v2.2-2026-12-02', EXPIRES = Date.parse('2026-12-31T00:00:00Z');
   const LS = localStorage;
   if (window.__omaTimer) clearInterval(window.__omaTimer);
   if (Date.now() > EXPIRES || LS.omaActive !== '1') { console.log('oma loop inactive'); return; }
   const get = (k, d) => { try { return JSON.parse(LS[k] || 'null') ?? d; } catch (e) { return d; } };
   const put = (k, v) => { try { LS[k] = JSON.stringify(v); } catch (e) {} };
   const log = (m) => { const a = get('omaLog', []); a.push(new Date().toISOString().slice(11, 19) + ' ' + m); put('omaLog', a.slice(-300)); };
-  const QURL = '/SudharsanAnimations/open-math-agents/blob/oma-queue/queue.txt';  // same-origin blob JSON (raw.githubusercontent rate-limits)
-  const findLines = (o, d = 0) => { if (!o || typeof o !== 'object' || d > 8) return null; if (Array.isArray(o.rawLines)) return o.rawLines; for (const k of Object.keys(o)) { const x = findLines(o[k], d + 1); if (x) return x; } return null; };
+  const QURL = '/SudharsanAnimations/open-math-agents/raw/oma-queue/queue.txt';  // same-origin /raw/ redirect works; direct raw.githubusercontent gives 429
   let busy = false;
   async function takenCheck(ids) {
     // returns {id: 'user #n'} for taken ids; throws on any error (caller treats as retry)
@@ -48,10 +47,9 @@
     if (busy) return; busy = true;
     try {
       if (Date.now() < get('omaPauseUntil', 0)) return;
-      const r = await fetch(QURL, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      const r = await fetch(QURL, { cache: 'no-store' });
       if (!r.ok) { log('queue retry' + r.status); return; }
-      const lines = findLines(await r.json());
-      if (!lines) { log('queue retry-nolines'); return; }
+      const lines = (await r.text()).split('\n');
       const done = get('omaDone', {});
       const now = Date.now();
       const rows = lines.filter(Boolean).map(l => l.split('\t'))
