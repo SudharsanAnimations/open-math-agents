@@ -1,9 +1,9 @@
-// oma PR loop v2.3 (2 Dec). Runs in a dedicated github.com tab. Every 60 s: read the queue from the fork branch
+// oma PR loop v2.4 (2 Dec). Runs in a dedicated github.com tab. Every 60 s: read the queue from the fork branch
 // oma-queue, skip ids already done, check each id is not taken (any open or merged PR mentioning it in title or body),
 // then open the PR through GitHub's own compare form. Caps: <=40 per run, rolling 400 per hour, LINK >= 30 s old.
 // Errors (5xx, rate limits, missing form) are retries, never "done" or "taken". Keys use the prefix oma.
 (function () {
-  const VERSION = 'v2.3-2026-12-02', EXPIRES = Date.parse('2026-12-31T00:00:00Z');
+  const VERSION = 'v2.4-2026-12-02', EXPIRES = Date.parse('2026-12-31T00:00:00Z');
   const LS = localStorage;
   if (window.__omaTimer) clearInterval(window.__omaTimer);
   if (Date.now() > EXPIRES || LS.omaActive !== '1') { console.log('oma loop inactive'); return; }
@@ -48,7 +48,7 @@
     try {
       if (Date.now() < get('omaPauseUntil', 0)) return;
       const r = await fetch(QURL, { cache: 'no-store' });
-      if (!r.ok) { log('queue retry' + r.status); return; }
+      if (!r.ok) { log('queue retry' + r.status); if (r.status === 429 || r.status === 403) put('omaPauseUntil', Date.now() + 900000); return; }  // back off; never switch to another address
       const doc0 = new DOMParser().parseFromString(await r.text(), 'text/html');
       const all = [...doc0.querySelectorAll('div.react-file-line[id^="LC"]')].map(e => e.textContent.replace(/\n$/, ''));
       const hdr = /^# (\d+)$/.exec(all[0] || '');
