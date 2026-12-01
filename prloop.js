@@ -1,6 +1,7 @@
 // oma PR loop v2.4 (2 Dec). Runs in a dedicated github.com tab. Every 60 s: read the queue from the fork branch
 // oma-queue, skip ids already done, check each id is not taken (any open or merged PR mentioning it in title or body),
-// then open the PR through GitHub's own compare form. Caps: <=40 per run, rolling 400 per hour, LINK >= 30 s old.
+// then open the PR through GitHub's own compare form. Caps: a run every 60 s (skipped while the previous run is still
+// going, so runs never overlap), <=40 PRs per run, rolling 400 per hour, LINK >= 30 s old, ~1.5 s between PRs.
 // Errors (5xx, rate limits, missing form) are retries, never "done" or "taken". Keys use the prefix oma.
 (function () {
   const VERSION = 'v2.4-2026-12-02', EXPIRES = Date.parse('2026-12-31T00:00:00Z');
